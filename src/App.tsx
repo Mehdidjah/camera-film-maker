@@ -52,6 +52,11 @@ const CIRCLES_OF_CONFUSION: Record<
     sensorHeight: 7.3,
     cropFactor: 6.1
   },
+  "Apple iPhone 17 Pro Max": {
+    coc: 0.0081,
+    sensorHeight: 7.3,
+    cropFactor: 3.54
+  },
   "35mm (full frame)": {
     coc: 0.029,
     sensorHeight: 24,
@@ -109,6 +114,13 @@ const COMMON_SETUPS: {
     aperture: 2.0,
     idealDistance: 36,
     sensor: "Smartphone",
+  },
+  {
+    name: "iPhone 17 Pro Max",
+    focalLength: 6.8,
+    aperture: 1.78,
+    idealDistance: 36,
+    sensor: "Apple iPhone 17 Pro Max",
   },
   {
     name: "APS-C - 35mm",
@@ -495,7 +507,7 @@ const cropFactor = isCustomSensor
                 max={400}
                 step={1}
               >
-                {[14, 28, 35, 50, 70, 85, 100, 135, 155, 200].map((val) => (
+                {[7, 14, 28, 35, 50, 70, 85, 100, 135, 155, 200].map((val) => (
                   <SliderMark key={val} value={val} {...labelStyles}>
                     {val}
                   </SliderMark>
