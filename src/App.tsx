@@ -57,10 +57,20 @@ const CIRCLES_OF_CONFUSION: Record<
     sensorHeight: 24,
     cropFactor: 1.0
   },
+  "Sony FX3": {
+    coc: 0.0285,
+    sensorHeight: 23.8,
+    cropFactor: 1.01
+  },
   "APS-C": {
     coc: 0.019,
     sensorHeight: 15.6,
     cropFactor: 1.52
+  },
+  "Sony FX30": {
+    coc: 0.0187,
+    sensorHeight: 15.5,
+    cropFactor: 1.55
   },
   "Micro Four Thirds": {
     coc: 0.015,
@@ -230,6 +240,7 @@ const cropFactor = isCustomSensor
   const equivalentFocalLength = Math.round(
     focalLengthInMillimeters * cropFactor
   );
+  const shouldShowEquivalentFocalLength = Math.abs(cropFactor - 1) > 0.05;
 
   // Diffraction: airy disk (0.001342 × N mm) should not exceed CoC
   const diffractionLimitFStop =
@@ -501,7 +512,7 @@ const cropFactor = isCustomSensor
             <Box flexGrow={1}>
               <Flex justify="space-between" align="center">
                 <img src={Fisheye} alt="Fisheye lens" style={{ height: 50 }} />
-                {sensor !== "35mm (full frame)" && (
+                {shouldShowEquivalentFocalLength && (
                   <Text fontSize="xs" color={mutedText}>
                     ≈ {equivalentFocalLength}mm full-frame equivalent
                   </Text>
